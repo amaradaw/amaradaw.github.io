@@ -1,0 +1,5 @@
+let adress = "Avenida de dos carriles, 23";
+
+let booleanAddress = Boolean(adress);
+
+console.log(booleanAddress);
