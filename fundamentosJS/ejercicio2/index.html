@@ -1,23 +1,19 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 2 - JavaScript</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="card">
-        <a href="../../index.html" class="btn-back">← Volver al Menú</a>
-        <h2>Ejercicio 2</h2>
-        <p id="descripcion">Realización de operaciones aritméticas básicas con números</p>
-        
-        <div class="interactive-area">
-        </div>
+document.getElementById("btnFiltrar").addEventListener("click", () => {
+    let numeros = [];
+    for (let i = 0; i < 100; i++) {
+        numeros.push(Math.floor(Math.random() * 100) + 1);
+    }
 
-        <div id="resultado" class="result-box">El resultado</div>
-    </div>
+    console.log("Array completo de 100 números:");
+    console.table(numeros);
 
-    <script src="script.js"></script>
-</body>
-</html>
+    let min = Number(document.getElementById("min").value);
+    let max = Number(document.getElementById("max").value);
+
+    let filtrados = numeros.filter(num => num >= min && num <= max);
+    console.log(`Números filtrados entre ${min} y ${max}:`);
+    console.table(filtrados);
+
+    document.getElementById("resultado").textContent = 
+        `Encontrados ${filtrados.length} números entre ${min} y ${max}: ${filtrados.join(", ")}`;
+});
