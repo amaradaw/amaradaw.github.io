@@ -1,9 +1,7 @@
-// ejercicio5/script.js
-function tablaMultiplicar(numero) {
-    let salida = `<strong>Tabla del ${numero}:</strong><br>`;
-    for (let i = 1; i <= 10; i++) {
-        salida += `${numero} x ${i} = ${numero * i}<br>`;
-    }
-    document.getElementById('resultado').innerHTML = salida;
-}
-tablaMultiplicar(5);
+document.getElementById("btnComprobar").addEventListener("click", () => {
+    let numero = Number(prompt("Introduce un número entero:"));
+    let mensaje = (numero % 2 === 0) ? `El número ${numero} es PAR` : `El número ${numero} es IMPAR`;
+    
+    console.log(mensaje);
+    document.getElementById("resultado").textContent = mensaje;
+});

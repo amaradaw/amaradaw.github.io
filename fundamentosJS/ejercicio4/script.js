@@ -1,8 +1,8 @@
-// Ejercicio 4: Condicional de edad
-let edad = 20;
+document.getElementById("btnPedir").addEventListener("click", () => {
+    let num1 = Number(prompt("Introduce el primer número:"));
+    let num2 = Number(prompt("Introduce el segundo número:"));
+    let suma = num1 + num2;
 
-if (edad >= 18) {
-    document.getElementById('resultado').innerHTML = "Tienes " + edad + " años. Eres mayor de edad.";
-} else {
-    document.getElementById('resultado').innerHTML = "Tienes " + edad + " años. Eres menor de edad.";
-}
+    console.log(`La suma de ${num1} + ${num2} es: ${suma}`);
+    document.getElementById("resultado").textContent = `Suma: ${num1} + ${num2} = ${suma}`;
+});

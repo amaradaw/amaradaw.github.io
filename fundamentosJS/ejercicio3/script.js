@@ -1,8 +1,22 @@
-// Ejercicio 3: Saber si un número es par o impar
-let numero = 7;
+const persona = {
+    nombre: "Amara",
+    edad: 21,
+    estudianteDAW: true,
+    beca: null,
+    notaMedia: undefined,
+    aficiones: ["Programar", "Leer", "Música"],
+    direccion: {
+        ciudad: "Granada",
+        codigoPostal: 18001
+    }
+};
 
-if (numero % 2 === 0) {
-    document.getElementById('resultado').innerHTML = "El número " + numero + " es PAR.";
-} else {
-    document.getElementById('resultado').innerHTML = "El número " + numero + " es IMPAR.";
-}
+document.getElementById("btnMostrar").addEventListener("click", () => {
+    console.log("Objeto persona (console.log):", persona);
+    console.table(persona);
+
+    document.getElementById("resultado").innerHTML = 
+        `<strong>Nombre:</strong> ${persona.nombre}<br>
+         <strong>Ciudad:</strong> ${persona.direccion.ciudad}<br>
+         <strong>Aficiones:</strong> ${persona.aficiones.join(", ")}`;
+});
