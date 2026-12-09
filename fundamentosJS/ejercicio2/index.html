@@ -1,19 +1,23 @@
-document.getElementById("btnFiltrar").addEventListener("click", () => {
-    let numeros = [];
-    for (let i = 0; i < 100; i++) {
-        numeros.push(Math.floor(Math.random() * 100) + 1);
-    }
-
-    console.log("Array completo de 100 números:");
-    console.table(numeros);
-
-    let min = Number(document.getElementById("min").value);
-    let max = Number(document.getElementById("max").value);
-
-    let filtrados = numeros.filter(num => num >= min && num <= max);
-    console.log(`Números filtrados entre ${min} y ${max}:`);
-    console.table(filtrados);
-
-    document.getElementById("resultado").textContent = 
-        `Encontrados ${filtrados.length} números entre ${min} y ${max}: ${filtrados.join(", ")}`;
-});
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <a href="../../amaraindex.html" class="btn-back">← Volver al Menú</a>
+        <h2>Ejercicio 2</h2>
+        <p id="descripcion">Array de 100 números aleatorios, muestra con console.table y filtrado por rango.</p>
+        <div class="interactive-area">
+            <input type="number" id="min" placeholder="Mínimo (ej. 20)" value="20">
+            <input type="number" id="max" placeholder="Máximo (ej. 50)" value="50">
+            <button id="btnFiltrar">Generar y Filtrar</button>
+        </div>
+        <div id="resultado" class="result-box">El resultado aparecerá aquí</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
